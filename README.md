@@ -1,7 +1,7 @@
 # ML Preprocessing Studio 🌟
 
 A professional web application for preprocessing large datasets with multiple scaling techniques.  
-Built with Flask, Pandas, Scikit-learn, and Plotly, this app allows users to explore, transform, and download processed CSVs in a dark-mode interactive dashboard.  
+Built with Flask, Pandas, Scikit-learn this app allows users to explore, transform, and download processed CSVs in a dark-mode interactive dashboard.  
 
 ---
 
