@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ML Preprocessing Studio</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div class="container card">
+    <h1><i class="fas fa-brain"></i> ML Preprocessing Studio</h1>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <form method="POST" enctype="multipart/form-data">
+        <label>Upload CSV File:</label>
+        <input type="file" name="file" accept=".csv" required>
+        <button type="submit"><i class="fas fa-upload"></i> Upload CSV</button>
+    </form>
+</div>
+</body>
+</html>
