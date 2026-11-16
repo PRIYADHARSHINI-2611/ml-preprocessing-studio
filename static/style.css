@@ -1,0 +1,142 @@
+/* === Body & Fonts === */
+body {
+    background-color: #121212;
+    color: #FFFFFF;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* === Container === */
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* === Headings === */
+h1, h2, h3 {
+    text-align: center;
+    color: #FFFFFF;
+    margin-bottom: 20px;
+}
+
+/* === Cards === */
+.card, .result-card {
+    background-color: #1E1E1E;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+
+/* === Forms === */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+input[type="file"], select {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    background-color: #2A2A2A;
+    color: #FFFFFF;
+    width: 60%;
+}
+
+input[type="file"]::file-selector-button {
+    background-color: #4CAF50;
+    border: none;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background-color: #81C784;
+}
+
+/* === Buttons === */
+button {
+    background: linear-gradient(90deg, #4CAF50, #81C784);
+    border: none;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: linear-gradient(90deg, #81C784, #4CAF50);
+    transform: scale(1.05);
+}
+
+/* === Download Link === */
+a.download-btn {
+    display: inline-block;
+    background: #2196F3;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+}
+
+a.download-btn:hover {
+    background: #64B5F6;
+}
+
+/* === Result Card === */
+.result-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.result-card img {
+    max-width: 500px;
+    border-radius: 10px;
+    border: 2px solid #4CAF50;
+}
+
+/* === Error & Success Messages === */
+p.error {
+    color: #FF5252;
+    font-weight: bold;
+}
+
+p.success {
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+/* === Labels === */
+label {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* === Responsive Design === */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+        margin: 20px auto;
+    }
+
+    input[type="file"], select {
+        width: 90%;
+    }
+
+    .result-card img {
+        max-width: 100%;
+    }
+}

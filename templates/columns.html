@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ML Preprocessing Studio</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <h2>Select Column & Preprocessing</h2>
+        {% if error %}<p class="error">{{ error }}</p>{% endif %}
+        <form method="POST">
+            <label>Column:</label>
+            <select name="column">
+                {% for col in columns %}
+                <option value="{{ col }}">{{ col }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Method:</label>
+            <select name="method">
+                <option>StandardScaler</option>
+                <option>MinMaxScaler</option>
+                <option>RobustScaler</option>
+                <option>Normalization</option>
+                <option>Binarization</option>
+            </select>
+
+            <button type="submit"><i class="fas fa-bolt"></i> Process Data</button>
+        </form>
+    </div>
+
+    {% if success %}
+    <div class="result-card card">
+        <h3>✔ Processing Complete</h3>
+        <p><b>Recommended Scaler:</b> <span class="success">{{ recommended }}</span></p>
+        <p><b>Processing Time:</b> {{ processing_time }} seconds</p>
+        <img src="/static/{{ plot }}" alt="Graph">
+        <a href="/download" class="download-btn"><i class="fas fa-download"></i> Download CSV</a>
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>
