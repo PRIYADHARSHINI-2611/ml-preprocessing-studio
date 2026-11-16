@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Upload History — ML Preprocessing Studio{% endblock %}
+
+{% block content %}
+<main class="container py-5" style="max-width: 1180px;">
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <div>
+      <h1 class="h3 fw-bold mb-1">Dataset Upload &amp; Preprocessing History</h1>
+      <p class="text-secondary small mb-0">Saved locally in SQLite with re-download and delete controls.</p>
+    </div>
+    <a href="{{ url_for('index') }}" class="btn studio-btn-primary btn-sm">Upload New CSV</a>
+  </div>
+
+  <div class="studio-card overflow-hidden">
+    {% if jobs %}
+    <div class="table-responsive">
+      <table class="table studio-table align-middle">
+        <thead>
+          <tr>
+            <th>Dataset</th>
+            <th>Shape</th>
+            <th>Target</th>
+            <th>Status</th>
+            <th>Created</th>
+            <th>Exports &amp; Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for job in jobs %}
+          <tr>
+            <td>
+              <a href="{{ url_for('view_job', job_id=job.id) }}" class="fw-semibold text-decoration-none">
+                {{ job.original_filename }}
+              </a>
+              <div class="text-secondary small font-mono-tabular">ID: {{ job.id }}</div>
+            </td>
+            <td class="font-mono-tabular small">{{ job.row_count }} &times; {{ job.column_count }}</td>
+            <td class="small">{{ job.target_column or "None" }} ({{ job.task_type }})</td>
+            <td class="small text-capitalize">{{ job.status }}</td>
+            <td class="font-mono-tabular small text-secondary">{{ job.created_at.strftime("%Y-%m-%d %H:%M") }}</td>
+            <td>
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <a href="{{ url_for('view_job', job_id=job.id) }}" class="btn btn-sm btn-outline-secondary">Open</a>
+                {% if job.cleaned_csv_path %}
+                <a href="{{ url_for('download_artifact', job_id=job.id, artifact='csv') }}" class="btn btn-sm btn-outline-primary">CSV</a>
+                <a href="{{ url_for('download_artifact', job_id=job.id, artifact='pdf') }}" class="btn btn-sm btn-outline-primary">PDF</a>
+                <a href="{{ url_for('download_artifact', job_id=job.id, artifact='script') }}" class="btn btn-sm btn-outline-secondary">.py</a>
+                <a href="{{ url_for('download_artifact', job_id=job.id, artifact='pkl') }}" class="btn btn-sm btn-outline-secondary">.pkl</a>
+                {% endif %}
+                <form action="{{ url_for('delete_job', job_id=job.id) }}" method="post" class="d-inline">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                  <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="p-5 text-center text-secondary">
+      No uploaded datasets yet. Upload your first CSV file to start profiling.
+    </div>
+    {% endif %}
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}ML Preprocessing Studio — Upload & Analyze CSV{% endblock %}
+
+{% block content %}
+<main class="container py-5" style="max-width: 960px;">
+  <section class="mb-4">
+    <h1 class="h2 fw-bold mb-2" style="text-wrap: balance;">
+      Explainable dataset profiling &amp; ML preprocessing
+    </h1>
+    <p class="text-secondary mb-0" style="max-width: 68ch;">
+      Upload any raw CSV file to inspect schema and data quality issues, review rule-based and
+      RAG-explained preprocessing recommendations, apply a leakage-free scikit-learn pipeline, and export
+      production artifacts.
+    </p>
+  </section>
+
+  {% if error_message %}
+  <div class="alert alert-danger d-flex align-items-start gap-2 mb-4" role="alert">
+    <i class="bi bi-exclamation-triangle-fill mt-1"></i>
+    <div>
+      <strong class="d-block">Upload failed</strong>
+      <span>{{ error_message }}</span>
+    </div>
+  </div>
+  {% endif %}
+
+  <div id="clientErrorBox" class="alert alert-danger d-none d-flex align-items-start gap-2 mb-4" role="alert">
+    <i class="bi bi-exclamation-triangle-fill mt-1"></i>
+    <div>
+      <strong class="d-block">Validation error</strong>
+      <span id="clientErrorText"></span>
+    </div>
+  </div>
+
+  <section class="studio-card p-4 p-md-5 mb-5">
+    <form
+      id="uploadForm"
+      action="{{ url_for('upload_csv') }}"
+      method="post"
+      enctype="multipart/form-data"
+      novalidate
+    >
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <input id="csvFileInput" name="file" type="file" accept=".csv,text/csv" class="d-none" />
+
+      <div
+        id="dropzone"
+        class="dropzone mb-3"
+        tabindex="0"
+        role="button"
+        aria-label="Drag and drop a CSV file or click to select one"
+      >
+        <div class="dropzone-icon">
+          <i class="bi bi-file-earmark-spreadsheet"></i>
+        </div>
+        <h2 class="h5 fw-semibold mb-1">Drag and drop your CSV file here</h2>
+        <p class="text-secondary small mb-3">
+          Accepted: <strong>.csv</strong> · Max size: <strong>10 MB</strong> · Non-empty
+        </p>
+        <button type="button" id="chooseFileBtn" class="btn btn-outline-secondary btn-sm px-3">
+          Browse files
+        </button>
+      </div>
+
+      <div id="selectedFileBar" class="selected-file-bar d-none mb-3">
+        <div class="d-flex align-items-center justify-content-between gap-3 mb-3">
+          <div class="d-flex align-items-center gap-3 overflow-hidden">
+            <i class="bi bi-filetype-csv fs-4 text-primary"></i>
+            <div class="overflow-hidden">
+              <div id="selectedFileName" class="fw-semibold text-truncate"></div>
+              <div id="selectedFileSize" class="text-secondary small font-mono-tabular"></div>
+            </div>
+          </div>
+          <button type="button" id="clearFileBtn" class="btn btn-sm btn-link text-secondary text-decoration-none">
+            Remove
+          </button>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="targetColumnSelect" class="form-label small fw-medium mb-1">
+              Target Column (optional)
+            </label>
+            <select id="targetColumnSelect" name="target_column" class="form-select form-select-sm">
+              <option value="">None (unsupervised / exploratory)</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label for="taskTypeSelect" class="form-label small fw-medium mb-1">
+              ML Task Type
+            </label>
+            <select id="taskTypeSelect" name="task_type" class="form-select form-select-sm">
+              <option value="none">None / General Cleaning</option>
+              <option value="classification">Classification</option>
+              <option value="regression">Regression</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pt-2">
+        <span class="text-secondary small">
+          All statistics and pipelines run strictly on your uploaded CSV.
+        </span>
+        <button id="submitUploadBtn" type="submit" class="btn studio-btn-primary d-inline-flex align-items-center gap-2" disabled>
+          <span id="submitSpinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+          <span id="submitLabel">Analyze &amp; Recommend</span>
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <section class="row g-4">
+    <div class="col-md-3">
+      <div class="studio-card p-4 h-100">
+        <h3 class="h6 fw-semibold mb-1">1. Deep Profiling</h3>
+        <p class="text-secondary small mb-0">
+          Detects missingness, skewness, IQR outliers, text-stored numbers, IDs, constants, and correlations &gt; 0.9.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="studio-card p-4 h-100">
+        <h3 class="h6 fw-semibold mb-1">2. Smart Rules</h3>
+        <p class="text-secondary small mb-0">
+          Recommends imputation, capping, encoding, and scaling with plain-English reasons you can accept, edit, or reject.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="studio-card p-4 h-100">
+        <h3 class="h6 fw-semibold mb-1">3. Leakage-Safe Fit</h3>
+        <p class="text-secondary small mb-0">
+          Splits into train/test first and fits the scikit-learn ColumnTransformer exclusively on training rows.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="studio-card p-4 h-100">
+        <h3 class="h6 fw-semibold mb-1">4. Exports &amp; RAG</h3>
+        <p class="text-secondary small mb-0">
+          Downloads cleaned CSV, ReportLab PDF, Python script, joblib .pkl, plus RAG-grounded Q&amp;A.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,24 @@
+customer_id,age,annual_income_text,monthly_spend,spend_copy,tenure_months,satisfaction_tier,region,referral_channel,legacy_notes,account_status,churned
+CUST-0001,34,"$65,000",79.50,79.50,18,Medium,North America,Organic Search,,Active,No
+CUST-0002,52,"$120,000",149.00,149.00,42,High,Europe,Partner,,Active,No
+CUST-0003,28,"$42,500",29.00,29.00,3,Low,North America,Paid Ads,Migrated v1,Active,Yes
+CUST-0004,,$92000,119.00,119.00,24,High,Asia Pacific,Affiliate_1,,Active,No
+CUST-0005,41,"$74,200",89.00,89.00,15,Medium,Europe,Organic Search,,Active,No
+CUST-0006,63,"$185,000",199.00,199.00,60,High,North America,Direct,,Active,No
+CUST-0007,23,"$31,000",24.50,24.50,2,Low,Latin America,Social_YT,,Active,Yes
+CUST-0008,37,"$61,500",64.25,64.25,11,Medium,Europe,Referral,,Active,No
+CUST-0001,34,"$65,000",79.50,79.50,18,Medium,North America,Organic Search,,Active,No
+CUST-0009,46,"$110,000",129.50,129.50,31,High,Asia Pacific,Podcast_A,,Active,No
+CUST-0010,31,"$38,000",35.00,35.00,6,Low,North America,Paid Ads,,Active,Yes
+CUST-0011,,$83000,95.00,95.00,20,Medium,Europe,Webinar_Q1,,Active,No
+CUST-0012,55,"$148,000",175.00,175.00,48,High,North America,Partner,Annual contract,Active,No
+CUST-0013,29,"$46,000",42.00,42.00,8,Low,Asia Pacific,Organic Search,,Active,No
+CUST-0014,44,"$89,500",105.75,105.75,27,Medium,Europe,Newsletter,,Active,No
+CUST-0015,39,"$72,000",88.00,88.00,19,Medium,North America,Referral,,Active,No
+CUST-0016,99,"$950,000",1450.00,1450.00,72,High,North America,VIP_Concierge,,Active,No
+CUST-0017,26,"$39,500",33.00,33.00,4,Low,Europe,Community,,Active,No
+CUST-0018,48,"$115,000",132.00,132.00,35,High,Asia Pacific,Event_2025,,Active,No
+CUST-0019,33,"$58,000",69.00,69.00,14,Medium,North America,Social_LI,,Active,No
+CUST-0020,57,"$136,000",162.00,162.00,50,High,Europe,Partner_EU,,Active,No
+CUST-0021,30,"$49,000",49.00,49.00,9,Medium,Latin America,Blog_Post,,Active,No
+CUST-0022,42,"$84,000",96.00,96.00,22,Medium,North America,Organic Search,,Active,No
